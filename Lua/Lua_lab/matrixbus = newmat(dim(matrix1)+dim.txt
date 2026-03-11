@@ -1,0 +1,92 @@
+matrixbus := newmat(dim(matrix1)+dim(invmatrix1))
+
+mds := newmat(dim(0))
+
+mds := newmat(dim(matrix)+ dim(mds))
+
+위에는 데이터 형이 달라서 안됨
+newlist와 혼합해서 써도 안됨
+
+
+그래서 나온 아이디어: 문자열로 저장한다.
+mds:=string(matrix):
+Disp mds
+Disp expr(mds)
+
+matbus:=newlist(5)
+
+k>2 클 때부터 계산시작
+곱해진 값이 있는지 묻기
+inverse 값 묻기
+
+돌아오는 mds2[i]는 expr(mds2[i])로 출력
+
+mds2 데이터도 옮길 것
+mds2가 가득차고 데이터를 더 넣으려고 하면 나갈 것
+matbus2 -> 10개
+mds2와 matbus를 모두 matbus2 안에 값을 넣는다.
+mds2와의 결과를 mds3에 저장
+
+
+Define LibPub mat_calc(matbus)=
+Prgm
+:Local result
+:local answer, caltype, i, j, n1, n2
+:local mds2, mds3, matbus2
+:mds2 := newlist(5)
+:i:=1
+:lbl gt1
+:if i>1 then
+:  requeststr "calc with mds2? y(1)/n(2)", answer
+:  if answer = "1" then
+:    requeststr "Select calc mat"&string(1), n1
+:requeststr "Select calc mds2"&string(2), n2
+:    
+:    
+:    
+:    goto gt2
+:  elseif answer = "2"  then
+:    goto gtor
+:    
+:  else
+:    disp "Err: wrong answer"
+:    goto gt1
+:  endif
+:  
+:  lbl gtor
+:requeststr "Select calc mat"&string(1), n1
+:requeststr "Select calc mat"&string(2), n2
+:requeststr "'+'(1) '-'(2) '*'(3) '/'(4)", caltype
+:If caltype="1" Then
+:  result:=expr(matbus[n1])+expr(matbus[n2])
+:ElseIf caltype="2" Then
+:result:=expr(matbus[n1])-expr(matbus[n2])
+:ElseIf caltype="3" Then
+:result:=expr(matbus[n1])*expr(matbus[n2])
+:ElseIf caltype="4" Then
+:result:=expr(matbus[n1])/expr(matbus[n2])
+:Else
+:  Disp "Unknown request"
+:  goto gt2
+:EndIf
+:lbl gt2
+:mds2[i]:=string(result)
+:for j, 1, i
+:disp "mds2["&string(i)&"]=", result
+:endfor
+: lbl gt3
+:
+: 
+:requeststr "Continue(1), Quit(2)", answer
+:if answer = "1" then
+:  i:=i+1
+:  goto gt1
+:elseif answer = "2" then
+:  goto gted
+:else
+:  disp "Err: wrong answer"
+:  goto gt3
+:endif
+:lbl gted
+:  Return mds2[i]
+:EndPrgm

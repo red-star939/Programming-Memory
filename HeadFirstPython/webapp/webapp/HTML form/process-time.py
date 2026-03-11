@@ -1,0 +1,6 @@
+<form action="cgi=bin/process-time.py" method="POST">
+Enter a timing value:
+<input type="Text" name="TimeValue" size=40>
+<br />
+<input type="Submit" value="Send">
+</form>

@@ -1,0 +1,46 @@
+Define LibPub pr_changer(value)=
+Func
+:Local result,sublist,subsum
+:Local poltype,rectype
+:Local rea,img,size,θ
+:Local conv,conv2,i
+:conv:=string(value)
+:If inString(conv,"")>0 Then
+:conv2:=expr(conv)
+:sublist:=newList(3)
+:rea:=real(conv2)
+:img:=imag(conv2)
+:size:=√(rea^(2)+img^(2))
+:θ:=tan(((img)/(rea)))
+:sublist[1]:=string(approx(size))
+:sublist[2]:="∠"
+:sublist[3]:=string(approx(θ))
+:subsum:=sublist[1]&sublist[2]&sublist[3]
+:poltype:=expr(string(subsum))
+:rectype:=conv2
+:
+:
+:
+:ElseIf inString(conv,"∠")>0 Then
+:  conv2:=expr(conv)
+:  sublist:=newList(dim(conv))
+:  sublist[1]:=mid(conv,2,inString(conv,"∠")-3)
+:Disp sublist
+: Disp sublist[1]
+:
+:
+:Else
+: Return 0
+:EndIf
+:
+:
+:Disp "Polar:",poltype
+:Disp "Rect:",value
+:Return 0
+:EndFunc
+
+
+Disp mid(conv,2,inString(conv,"∠")-1)
+
+real 5*cos(20)
+img 5*sin(20)

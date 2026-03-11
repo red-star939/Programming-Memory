@@ -1,0 +1,29 @@
+power_conv
+Define LibPub power_conv(select,value1,value2)=
+Prgm
+:Local result,answer
+:Local vc,ic
+:Request "2nd value type V(1)/I(2)",answer
+:If answer=1 Then
+:  vc:=value1
+:ElseIf answer=2 Then
+:  ic:=value1
+:Else
+:  Disp "Err: wrong answer"
+:EndIf
+:
+:If select=1 Then
+:ic_pow\ic_pow(answer,value1,value2)
+:ElseIf select=2 Then
+:av_pow\av_pow(answer,value1,value2)
+:ElseIf select=3 Then
+:
+:Else
+:  Disp "Err: 1st value should be 1, 2, 3"
+:  Disp "1: Instantaneous Power"
+:  Disp "2: Average Power"
+:  Disp "3: Complex Power"
+:  Return 0
+:EndIf
+:Lbl gt1
+:EndPrgm

@@ -1,0 +1,74 @@
+Pnew 값의 필요가 생겼다. (예제 9.28)
+-> newcap 많이 수정해야한다.
+
+
+
+Define LibPub newcap()=
+Prgm
+:Local pl,v,pf1,pf2,hz
+:Local so,po,qo,tho
+:local sosc
+:Local sn,pn,qn,thn
+:Local sc,c,w, qc
+:local answer
+:1000→k
+:Request "Input hz",hz
+:Request "Input pf1",pf1
+:tho:=cos(pf1)
+:Request "Input pf2",pf2
+:thn:=cos(pf2)
+:
+:LBl gt1
+:Requeststr "P_old exist? y/n", answer
+:if answer = "y" then
+:  Request "Input P_old",po
+:elseif answer = "n"then
+:  Request "Input S_old",sosc
+:  po :=sosc/(cos(tho))
+:else 
+:   Disp "Wrong answer"
+:  goto gt1
+:endif
+:
+:Lbl gt2
+:Requeststr "P_new exist? y/n", answer
+:if answer = "y" then
+:  Request "Input P_new",pn
+:elseif answer = "n"then
+:  pn:=po
+:else
+:  Disp "Wrong answer"
+:  goto gt2 
+:endif
+:
+:LBl gt3
+:Requeststr "Vrms or V? 1/2", answer
+:if answer = "1" then
+:  Request "Input Vrms",v
+:elseif answer = "2"then
+:  Request "Input V",v
+:  v :=v/√(2)
+:else 
+:  Disp "Wrong answer"
+:  goto gt3
+:endif
+:
+:w:=2*π*hz
+:qo:=po*tan(tho)
+:so:=po+qo*
+:Disp "so=",so
+:Disp "po=",po,"qo=",qo
+:Disp "tho=",tho
+:thn:=cos(pf2)
+:qn:=pn*tan(thn)
+:sn:=pn+qn*
+:sc:=sn-so
+:qc := sn-so
+:c:=((sc)/(−*w*v^(2)))
+:Disp "sn=",sn
+:Disp "pn=",pn,"qn=",qn
+:Disp "thn=",thn
+:disp "Ccap =", qc
+:Disp "C=",c
+:Return c
+:EndPrgm

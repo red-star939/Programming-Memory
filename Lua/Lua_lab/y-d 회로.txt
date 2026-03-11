@@ -1,0 +1,8 @@
+y-d 회로
+
+
+cap 검토 -> 옮기기
+matlogic 검토 -> 옮기기
+matcal 옮기기
+phase2 옮기기
+

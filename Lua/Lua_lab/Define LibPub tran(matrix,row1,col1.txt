@@ -1,0 +1,14 @@
+Define LibPub tran(matrix,row1,col1)=
+Func
+:Local i,j,transpose
+:Local result
+:transpose:=newMat(col1,row1)
+:For i,1,row1
+:  For j,1,col1
+:    transpose[j,i]:=matrix[i,j]
+:  EndFor
+:EndFor
+:result:=transpose
+:Disp result
+:Return result
+:EndFunc

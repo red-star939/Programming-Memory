@@ -1,0 +1,36 @@
+Define LibPub lin_prog()=
+Prgm
+:Local row1,col1,row2,col2
+:Local i,j,k,index,result,ext,value,cnt
+:Local matrix,matrix1,matrix2,matrix3,matrix4
+:Local answer,caltype
+:Local matrixbus,name
+:Local r,f,m
+:cnt:=0
+:k:=1
+:i:=1
+:Loop
+:Request "row1",row1[i]
+:Request "col1",col1[i]
+:r:=row1[i]*col1[i]
+:
+:For j,1,r
+:  For f,1,row1[i]
+:    For m,1,col1[i]
+:  Request "("&string(f)&","&string(m)&")",answer
+:  matrixbus[i,j]:=answer
+:    EndFor
+:  EndFor
+:EndFor
+:For m,1,r
+:Disp matrixbus[i,r]
+:EndFor
+:i:=i+1
+:RequestStr "quit(1), con(2)",answer
+:If answer="1" Then
+:Return 0
+:EndIf
+:EndLoop
+:Return 0
+:
+:EndPrgm

@@ -1,0 +1,48 @@
+모든 매트릭스를 저장하는 메트릭스 버스 생성
+
+만일 역행렬을 이용해서 방정식을 구한다면
+둘 중 하나 선택해서 하나를 역행렬
+
+전치 행렬 tran
+소행렬 min
+여인수 cof
+수반행렬 adj
+크래머룰 cramer
+
+가우스 소거법을 이용한 선형 해
+
+
+값을 그대로 둔다
+변한 값은 다른 변수에 저장한다.
+
+
+lbl gt0
+"select prog"
+if 1
+goto gt1
+elseif
+goto gt2
+elseif
+goto gt3
+elseif 
+goto gt4
+elseif
+goto gt5
+else
+goto gt0
+endif
+
+
+gt1
+if "quit" 
+goto gt10
+else
+gt0
+endif
+
+
+
+
+
+lbl gt10
+return result

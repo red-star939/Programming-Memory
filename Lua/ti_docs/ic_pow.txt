@@ -1,0 +1,38 @@
+ic_pow
+Define LibPub ic_pow(answer,value1,value2)=
+Func
+:Local vm,im,thev,thei
+:Local iz,vz,pt
+:Local n1,n2,n3
+:If answer=1 Then
+:  iz:=((value1)/(value2))
+:  vm:=√((real(value1))^(2)+(imag(value1))^(2))
+:  thev:=tan(((imag(value1))/(real(value1))))
+:  im:=√((real(iz))^(2)+(imag(iz))^(2))
+:  thei:=tan(((imag(iz))/(real(iz))))
+:Disp "Vm=",approx(vm)
+:Disp "Im=",approx(im)
+:Disp "θv=",approx(thev)
+:Disp "θi=",approx(thei)
+:ElseIf answer=2 Then
+:  vz:=value1*value2
+:  im:=√((real(value1))^(2)+(imag(value1))^(2))
+:  thei:=tan(((imag(value1))/(real(value1))))
+:  vm:=√((real(vz))^(2)+(imag(vz))^(2))
+:  thev:=tan(((imag(vz))/(real(vz))))
+:Disp "Vm=",vm
+:Disp "Im=",im
+:Disp "θv=",thev
+:Disp "θi=",thei
+:Else
+:  Disp "Unknown Request"
+:Return 0
+:EndIf
+:n1:=((vm*im)/(2))
+:n2:=cos(thev-thei)
+:n3:=thev+thei
+:Disp "p(t)= ((Vm*Im)/2) *[cos(θv-θi)+cos(2wt+θv+θi)]"
+:Disp "p(t)= "&string(n1)&"["&string(n2)&"+"&"cos(2wt+"&string(n3)&")]"
+:
+:Return 0
+:EndFunc

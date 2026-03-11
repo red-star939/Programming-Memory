@@ -1,0 +1,43 @@
+프로그램을 lincas 문서에 저장한다.
+function 모드로 
+
+평균전력에서 커패시터와 인덕터는 전력이 없다
+복소전력에서 커패시터와 인덕터는 전력이 있다 -> 무효 전력
+커패시터(C)는 직렬 합에서 1/C 이고 병렬 합에서 C 이다.
+인덕터(L)은 직렬, 병렬에서 저항과 똑같다.
+
+
+
+
+
+
+Define LibPub rec(r,s)=
+Func
+:©rec(r,s)
+:Local r1
+:Local r2
+:Local result
+:r1:=r*cos(s)
+:r2:=r*sin(s)
+:Disp r1,"",r2
+:result:=r1+r2*
+:Return result
+:EndFunc
+
+
+
+
+Define LibPub pol(rect)=
+Func
+:©pol(rect): change rect to pol
+:Local result,size,θ
+:Local rea,img
+:rea:=real(rect)
+:img:=imag(rect)
+:size:=√(rea^(2)+img^(2))
+:θ:=tan(((img)/(rea)))
+:result:=(size ∠ θ)
+:Disp "Input value: ",result
+:Disp "real: ",rea," imag: ",img
+:Disp "result: ",approx(size),"∠",approx(θ)
+:EndFunc

@@ -1,0 +1,21 @@
+Define LibPub se()=
+Prgm
+:Local eqns, numEqns, A, B, x
+:
+:RequestStr "Enter equations separated by commas: ", eqns
+:eqns := expr("["+eqns+"]")
+:
+:numEqns := dim(eqns)
+:A := newMat(numEqns, numEqns)
+:B :=newMat(numEqns, 1)
+:
+:for i, 1, numEqns
+:  
+:  exprList :=coeff(eqns[i])
+:  A[i] :=exprList[1..numEqns]
+:  B[i] :=exprList[numEqns+1]
+:EndFor
+:  X := augment(A,B)
+:  
+:  Disp "Solutions: ", rref(X)
+:EndPrgm

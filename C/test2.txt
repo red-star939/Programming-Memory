@@ -1,0 +1,6 @@
+#include<stdio>
+
+printf("처음 하는");
+printf("c 언어 프로그래밍");
+
+

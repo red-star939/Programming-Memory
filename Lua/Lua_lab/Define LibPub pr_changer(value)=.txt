@@ -1,0 +1,31 @@
+Define LibPub pr_changer(value)=
+Func
+:Local strch,strch2,strch3,result
+:Local rea,img,size,θ
+:Local i
+:strch:=string(value)
+:If strch[inString(strch,"")]="" Then
+:  rea:=real(expr(strch))
+:  img:=imag(expr(strch))
+:  size:=√(rea^(2)+img^(2))
+:  θ:=tan(((img)/(rea)))
+:  result:=(size ∠ θ)
+:  Disp "Polar: ",approx(size),"∠",approx(θ)
+:  Return result
+:EndIf
+:If strch[inString(strch,"∠")]="∠" Then
+:  For i,1,inString(strch,"∠")-1
+:    strch2[i]:=strch[i]
+:  EndFor
+:  Disp strch2
+:For i,inString(strch,"∠")+1,dim(strch)
+:  strch3[i-inString(strch,"∠")]:=strch[i]
+:EndFor
+:Disp strch3
+:    Return 0
+:Else
+:
+:  Return 0
+:EndIf
+:Return 0
+:EndFunc

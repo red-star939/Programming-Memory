@@ -1,0 +1,53 @@
+미니멈
+계산기의 특징
+-> 극좌표도 직각으로 만듦
+
+저장한 문자를 append
+-> & 문자로 결합할 것
+
+
+내가 필요한 것
+극 -> 직각 <= 이건 자동으로 반환해줌
+직각 -> 극 <= 구현해야함
+
+
+
+값이 직각이면
+실수부 허수부 나눠서 반환
+
+=> 결국 반환값은 직각으로 들어가니까 극좌표 필요시에만 극좌표 프로그램 반환
+
+
+
+Define LibPub pol(rect)=
+Func
+:©pol(rect) change rect to pol
+:Local result,size,θ
+:Local rea,img
+:Local val1,val2,val3,n,result2,result3,result4,result5
+:n:=newList(4)
+:rea:=real(rect)
+:img:=imag(rect)
+:size:=√(rea^(2)+img^(2))
+:θ:=tan(((img)/(rea)))
+:result:=(size ∠ θ)
+:
+:n[1]:=string(approx(size))
+:n[2]:="∠"
+:n[3]:=string(approx(θ))
+:n[4]:=string(result)
+:result2:=n[1]&n[2]&n[3]
+:result3:=expr(string(result2))
+:result4:=expr(string(result))
+:result5:=expr(n[4])
+:Disp "n[4]",n[4]
+:Disp ord("∠")
+:Disp char(8736)
+:Disp "result2",result2
+:Disp "result3",result3
+:Disp "result4",result4
+:Disp "result5",result5
+:Disp "Input value: ",result
+:Disp "result: ",approx(size),"∠",approx(θ)
+:Return result3
+:EndFunc

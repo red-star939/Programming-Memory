@@ -1,0 +1,41 @@
+matrixbus:=newmat(newmat(2,2),newmat(2,2))
+
+
+request row1 col1
+row1*col1=값
+
+matrixbus := (i,newlist(값))
+
+matrix := newmat(row1, col1)
+
+for i
+for j  
+matrix[i,j] := answer
+matrixbus[i,j] := answer
+matrix1 := matrix
+matrix[i,j] := matrixbus
+
+
+
+
+
+---
+
+r:=row1[i]*col1[i]
+
+For f,1,answer1:    For m,1,answer2:  Request "("&string(f)&","&string(m)&")",answer:  matrixbus[i,j]:=answer:    EndFor:  EndFor
+--
+
+col row 받으면
+matrixbus의 1의 j값의 위치를 형식에 맞게 지정
+for
+matrixbus[1, j] : = matrix1[i,j]
+
+
+col, row와 같이 입력으로 넣어줄 것
+matrixbus, row, col
+-> matrixbus의 1차 index만 호출하면 나머지는 row col을 받았으니 그에 맞게 지정
+
+row와 col에 배열을 할당
+-> 1부터 시작해서 원하는 숫자를 입력하면 서로 같은 배열 위치에 저장된 크기를 호출
+호출 문제 

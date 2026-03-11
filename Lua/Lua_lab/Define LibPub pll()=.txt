@@ -1,0 +1,30 @@
+Define LibPub pll()=
+Func
+:Local i,num
+:Local val
+:1000→k
+:n1≤10
+:If n1>10 Then
+:  Disp "you can't input number over 10"
+:  Return false
+:Else
+:  Goto gt1
+:EndIf
+:Lbl gt1
+:
+:For i,1,n1
+:  
+:  Request "R value:",val[i]
+:  Disp val[i]
+:EndFor
+:Local parallel,add,mult
+:add:=0
+:mult:=1
+:For i,1,n1
+:  add:=add+val[i]
+:  mult:=mult*val[i]
+:EndFor
+:parallel:=((mult)/(add))
+:Disp approx(parallel)
+:Return parallel
+:EndFunc

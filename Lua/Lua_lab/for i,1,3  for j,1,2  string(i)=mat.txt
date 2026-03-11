@@ -1,0 +1,4 @@
+for i,1,3:  for j,1,2:  string(i):=matrix:  request "num", answer:  matrix[i,j] = answer:  endfor:endfor:disp string(1):return 0:matrix1:=newMat(2,2):for k,1,2:For i,1,2:  For j,1,2:    Request "("&string(i)&","&string(j)&")",answer:    matrix1[i,j]:=answer:    matrixbus[[k],[i,j]]:=answer:  EndFor:EndFor:Disp matrixbus[1]:Return 0
+
+
+matrixbus:=matrixbus[i,newList(r)]
